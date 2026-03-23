@@ -1,0 +1,62 @@
+Epics & Backlog Breakdown
+
+Epic 1 — Project Foundation
+- Define project charter
+- Define scope and non-scope
+- Capture architecture decisions
+
+Epic 2 — Engineering Enablement
+- Create Git repo structure
+- Define branching strategy
+- Define commit standards
+- Define repo rules for synthetic data only
+
+Epic 3 — Snowflake Platform Foundation
+- Create warehouse
+- Create database
+- Create schemas
+- Define layered platform structure
+
+Epic 4 — Data Ingestion
+- Create file format
+- Create stage
+- Create RAW tables
+- Load source CSV files
+- Capture ingest metadata
+
+Epic 5 — Canonical Modeling
+- Build member, provider, and plan models
+- Implement coverage SCD2
+- Standardize claims header and line
+- Build member-to-patient crosswalk
+- Standardize clinical data
+
+Epic 6 — Analytics Marts
+- Build fact_claim_line
+- Build mart_denials
+- Build mart_payments
+- Build mart_cost_util_member_month
+- Build mart_member_clinical_outcomes
+- Build mart_er_utilization
+
+Epic 7 — Governance & Security
+- Define RBAC roles
+- Create masking policies
+- Create row access policies
+- Create secure views
+
+Epic 8 — Incremental Processing
+- Implement MERGE logic
+- Add Streams
+- Add Tasks
+
+Epic 9 — Validation & Analysis
+- Add data quality checks
+- Add reconciliation queries
+- Add business analysis queries
+
+Epic 10 — Documentation & Demo Readiness
+- Finalize README
+- Add architecture summary
+- Add interview talking points
+- Add demo query pack

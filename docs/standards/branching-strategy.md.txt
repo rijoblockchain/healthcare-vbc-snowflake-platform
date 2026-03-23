@@ -1,0 +1,43 @@
+Git Strategy & Branching Standard
+
+Repository:
+healthcare-vbc-snowflake-platform
+
+Branch Model:
+- main: stable, release-ready code
+- develop: integration branch
+- feature/*: new features
+- bugfix/*: defect fixes
+- hotfix/*: urgent fixes
+- docs/*: documentation updates
+
+Workflow:
+- Create feature branches from develop
+- Commit work in small meaningful changes
+- Merge completed work into develop
+- Merge stable milestone releases into main
+
+Commit Convention:
+- feat: new feature
+- fix: bug fix
+- docs: documentation
+- refactor: code cleanup
+- test: validation or testing
+- chore: maintenance
+
+Examples:
+- feat: add sprint 0 project charter
+- feat: create raw claim header table
+- feat: build silver crosswalk model
+- fix: correct claim deduplication logic
+- docs: add architecture notes
+
+Rules:
+- Never commit secrets or credentials
+- Never commit real healthcare data or PHI
+- Only synthetic datasets are allowed
+- Use descriptive SQL file names
+- Keep setup scripts idempotent where possible
+
+Release Pattern:
+- feature branch → develop → main

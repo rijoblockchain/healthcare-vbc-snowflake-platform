@@ -1,0 +1,82 @@
+Snowflake Environment Blueprint
+
+Implementation Environment:
+- Enterprise Edition trial for hands-on implementation
+- Business Critical as target enterprise design
+- Synthetic data only
+- Central computing team assumed to provision the account
+
+Database:
+- VBC_PLATFORM
+
+Schemas:
+- RAW
+- SILVER
+- GOLD
+- GOVERNANCE
+- UTIL
+
+Initial Warehouse:
+- WH_VBC_DEV
+
+Ingestion Objects:
+- ff_csv
+- stg_vbc_csv
+
+RAW Tables:
+- raw_dim_plan
+- raw_dim_provider
+- raw_dim_member
+- raw_member_coverage
+- raw_linkage_member_patient_crosswalk
+- raw_claim_header
+- raw_fact_claim_line
+- raw_remittance_835
+- raw_prior_auth_278
+- raw_ack_events_277ca_999
+- raw_enrollment_834
+- raw_clinical_patient_summary
+- raw_clinical_observation
+
+SILVER Tables:
+- plan
+- provider
+- member
+- member_coverage_scd2
+- member_patient_crosswalk
+- claim_header
+- claim_line_canonical
+- remittance
+- prior_auth
+- ack_events
+- enrollment
+- clinical_patient_summary
+- clinical_observation
+
+GOLD Tables:
+- fact_claim_line
+- mart_denials
+- mart_payments
+- mart_cost_util_member_month
+- mart_member_clinical_outcomes
+- mart_er_utilization
+
+GOVERNANCE Objects:
+- masking policies
+- row access policies
+- secure views
+
+UTIL Objects:
+- ingest_file_audit
+- job_run_log
+- data_quality_results
+
+Execution Order:
+1. Setup
+2. Ingestion
+3. RAW
+4. SILVER
+5. GOLD
+6. Governance
+7. Incremental
+8. Analysis

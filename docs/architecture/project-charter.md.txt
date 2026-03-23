@@ -1,0 +1,36 @@
+Project Charter
+
+Project Name:
+Healthcare Ecosystem Platform (MVP) – Elevance Health
+
+Objective:
+Build a Snowflake-based healthcare analytics platform that unifies payor and clinical data to enable value-based care analytics.
+
+Business Need:
+Claims and clinical outcome data are often separated, making it difficult to evaluate cost versus outcomes. The platform will unify these domains using a member-to-patient crosswalk and provide governed analytics-ready marts.
+
+Scope of MVP:
+- Load synthetic payor and clinical datasets
+- Build RAW, SILVER, and GOLD layers in Snowflake
+- Standardize claims, coverage, remittance, and clinical data
+- Build crosswalk-based linkage between member and patient domains
+- Deliver analytics marts for denials, payments, utilization, and outcomes
+- Apply governance patterns such as RBAC, masking, and row-level access
+
+Enterprise Context:
+The target design assumes Snowflake Business Critical Edition for sensitive workloads, while the hands-on implementation will use Enterprise Edition trial for learning and prototyping. Account provisioning and org-level controls are assumed to be managed by a separate central computing team.
+
+Project Team Responsibilities:
+- Data modeling
+- Ingestion design
+- ELT development
+- Governance implementation within permitted scope
+- Analytics mart delivery
+
+Success Criteria:
+- End-to-end Snowflake implementation using synthetic data
+- Working RAW → SILVER → GOLD flow
+- Member-to-patient linkage implemented
+- Gold marts available for analytics
+- Governance controls demonstrated
+- Project documented in an interview-ready way

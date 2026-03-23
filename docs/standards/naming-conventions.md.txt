@@ -1,0 +1,62 @@
+Naming Conventions Standard
+
+General Rules:
+- Use lowercase with underscores (snake_case)
+- Use descriptive names
+- Avoid abbreviations
+- Use prefixes to indicate object type
+
+Warehouse:
+- WH_<purpose>_<env>
+- Example: WH_VBC_DEV
+
+Database:
+- Use domain-based naming
+- Example: VBC_PLATFORM
+
+Schemas:
+- RAW, SILVER, GOLD, GOVERNANCE, UTIL
+
+Tables:
+
+RAW:
+- raw_<entity>
+- Example: raw_claim_header
+
+SILVER:
+- <entity> or <entity>_<type>
+- Example: member_coverage_scd2
+
+GOLD:
+- fact_<entity>
+- mart_<purpose>
+- Example: fact_claim_line, mart_denials
+
+Views:
+- vw_<purpose>
+- secure_vw_<purpose>
+
+Stages:
+- stg_<purpose>
+
+File Formats:
+- ff_<type>
+
+Masking Policies:
+- mask_<column>
+
+Row Access Policies:
+- rap_<purpose>
+
+Roles:
+- role_<function>
+
+Columns:
+- snake_case naming
+- Examples: member_id, claim_id, service_date
+
+Date/Time:
+- _date, _ts, _at suffixes
+
+Boolean:
+- is_<flag>, has_<flag>

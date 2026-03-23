@@ -1,0 +1,47 @@
+Repository and Folder Structure Standard
+
+Repository Name:
+healthcare-vbc-snowflake-platform
+
+Top-level Structure:
+- docs/: architecture, backlog, standards, decisions
+- sql/: Snowflake SQL scripts organized by platform layer
+- config/: environment templates
+- data/: synthetic sample data and data dictionaries
+- tests/: validation and data quality checks
+- deployment/: run order and rollback notes
+
+SQL Folder Layout:
+- 00_admin/
+- 01_setup/
+- 02_ingestion/
+- 03_raw/
+- 04_silver/
+- 05_gold/
+- 06_governance/
+- 07_incremental/
+- 08_analysis/
+
+SQL File Naming:
+- Use ordered descriptive file names
+- Examples:
+  - 01_create_warehouse.sql
+  - 02_create_database.sql
+  - 03_create_schemas.sql
+  - 01_build_member.sql
+  - 01_build_fact_claim_line.sql
+
+Documentation Naming:
+- Use lowercase hyphen-separated file names
+- Examples:
+  - project-charter.md
+  - scope.md
+  - epics-and-stories.md
+  - branching-strategy.md
+
+Rules:
+- Keep setup scripts separate from transformation scripts
+- Keep governance SQL separate from business marts
+- Keep analysis/demo queries separate from production transformation logic
+- Store only synthetic data in the repository
+- Do not store secrets in config files

@@ -1,0 +1,36 @@
+Scope & Non-Scope
+
+Scope
+
+Data Domains:
+- Payor: member, plan, provider, coverage, claims, remittance, prior auth, acknowledgments
+- Clinical: patient summary, observations
+- Linkage: member-to-patient crosswalk
+
+Platform:
+- Snowflake RAW, SILVER, GOLD layers
+- File-based ingestion using COPY INTO
+- SQL transformations and canonical models
+- Gold marts for analytics
+- Governance: RBAC, masking, row access
+- Incremental processing: MERGE, Streams, Tasks
+
+Engineering:
+- Git repository structure
+- SQL modularization
+- Naming conventions
+- Documentation
+
+Data:
+- Synthetic datasets only
+
+Non-Scope
+
+- Real PHI or production healthcare data
+- Full AWS pipeline (Glue, Step Functions, etc.)
+- Real-time streaming (Kafka, Kinesis)
+- Full FHIR/HealthLake implementation
+- CI/CD pipelines and Terraform
+- Advanced data quality frameworks
+- Multi-environment deployment (dev/test/prod)
+- Advanced performance tuning

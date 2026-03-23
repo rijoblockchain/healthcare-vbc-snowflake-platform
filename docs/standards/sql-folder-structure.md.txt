@@ -1,0 +1,221 @@
+# SQL Folder Structure Standard
+
+This document defines how Snowflake SQL scripts are organized within the repository.
+
+The goal is to ensure:
+- clarity
+- maintainability
+- separation of concerns
+- alignment with data platform layers (RAW → SILVER → GOLD)
+
+---
+
+## Root SQL Directory
+
+All Snowflake SQL scripts are stored under:
+
+    sql/
+
+---
+
+## Folder Structure
+
+    sql/
+    ├── 00_admin/
+    ├── 01_setup/
+    ├── 02_ingestion/
+    ├── 03_raw/
+    ├── 04_silver/
+    ├── 05_gold/
+    ├── 06_governance/
+    ├── 07_incremental/
+    └── 08_analysis/
+
+---
+
+## 00_admin/
+
+### Purpose:
+Administrative and helper scripts.
+
+### Examples:
+- role inspection queries
+- environment checks
+- utility scripts
+
+---
+
+## 01_setup/
+
+### Purpose:
+Initial Snowflake setup and foundational objects.
+
+### Examples:
+- create warehouse
+- create database
+- create schemas
+- create file formats
+- create stages
+
+---
+
+## 02_ingestion/
+
+### Purpose:
+Data ingestion logic.
+
+### Examples:
+- COPY INTO commands
+- stage load scripts
+- ingest metadata handling
+
+---
+
+## 03_raw/
+
+### Purpose:
+RAW layer table definitions.
+
+### Characteristics:
+- close to source structure
+- minimal transformation
+- includes metadata columns
+
+### Examples:
+- raw_claim_header
+- raw_claim_line
+- raw_member
+- raw_provider
+- raw_remittance
+- raw_crosswalk
+- raw_clinical_data
+
+---
+
+## 04_silver/
+
+### Purpose:
+Canonical, cleaned, and standardized data models.
+
+### Characteristics:
+- typed columns
+- deduplicated data
+- SCD logic (e.g., coverage history)
+- consistent naming
+
+### Examples:
+- member
+- provider
+- coverage_scd2
+- claim_header_canonical
+- claim_line_canonical
+- member_patient_crosswalk
+- clinical_patient_summary
+
+---
+
+## 05_gold/
+
+### Purpose:
+Business-ready analytical models.
+
+### Characteristics:
+- aggregated data
+- optimized for analytics
+- used by BI tools and downstream consumers
+
+### Examples:
+- fact_claim_line
+- mart_denials
+- mart_payments
+- mart_cost_util_member_month
+- mart_member_clinical_outcomes
+- mart_er_utilization
+
+---
+
+## 06_governance/
+
+### Purpose:
+Security and governance logic.
+
+### Examples:
+- masking policies
+- row access policies
+- secure views
+- tagging
+
+---
+
+## 07_incremental/
+
+### Purpose:
+Incremental data processing and automation.
+
+### Examples:
+- MERGE scripts
+- Streams
+- Tasks
+
+---
+
+## 08_analysis/
+
+### Purpose:
+Ad-hoc queries and demo analysis.
+
+### Examples:
+- business queries
+- KPI analysis
+- validation queries
+- demo support queries
+
+---
+
+## Naming Convention for SQL Files
+
+Use ordered and descriptive file names.
+
+### Setup Example:
+
+    01_create_warehouse.sql
+    02_create_database.sql
+    03_create_schemas.sql
+
+### RAW Example:
+
+    01_create_raw_member.sql
+    02_create_raw_claim_header.sql
+    03_create_raw_claim_line.sql
+
+### SILVER Example:
+
+    01_build_member.sql
+    02_build_provider.sql
+    03_build_coverage_scd2.sql
+
+### GOLD Example:
+
+    01_build_fact_claim_line.sql
+    02_build_mart_denials.sql
+    03_build_mart_cost_util.sql
+
+---
+
+## Key Rules
+
+- Separate setup, ingestion, transformation, and analytics logic
+- Do not mix RAW, SILVER, and GOLD logic in the same script
+- Keep governance logic isolated
+- Use consistent naming across all files
+- Maintain execution order using numbering
+
+---
+
+## Summary
+
+This structure ensures:
+- clean separation of layers
+- easy navigation
+- scalable project design
+- strong alignment with enterprise data engineering practices
